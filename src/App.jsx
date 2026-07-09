@@ -26,7 +26,7 @@ export default function App() {
   const loadChapter = useCallback(async (id) => {
     setLoading(true)
     try {
-      const res = await fetch(`/chapters/${id}.md`)
+      const res = await fetch(`${import.meta.env.BASE_URL}chapters/${id}.md`)
       if (!res.ok) throw new Error('File not found')
       const text = await res.text()
       setContent(text)
